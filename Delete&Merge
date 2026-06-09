@@ -1,0 +1,83 @@
+#Perfrom deletion of key value from an array and then merge two arrays in a sorted manner
+
+import java.util.*;
+
+public class Main{
+    static class Node {
+    int data;
+    Node next;
+    
+    Node(int data){
+        this.data=data;
+        this.next= null;
+        
+    }
+}
+ static Node deleteKey(Node head, int key ){
+     if (head == null)
+     return null;
+     
+     if(head.data == key)
+     return head.next;
+     
+     Node curr = head;
+     
+    while(curr.next != null && curr.next.data !=key){
+         curr = curr.next;
+     }
+     
+     if (curr.next !=null){
+         curr.next = curr.next.next;
+     }
+     return head;
+ }
+         
+ static Node Merge(Node head1, Node head2){
+        Node dummy = new Node(-1);
+        Node curr = dummy;
+    
+    while (head1 !=  null && head2 != null){
+        if (head1.data<= head2.data){
+            curr.next=head1;
+            head1=head1.next;
+        }
+        else{
+            curr.next=head2;
+            head2=head2.next;
+        }
+        curr = curr.next;
+            
+        }
+        if (head1!= null)
+            curr.next=head1;
+            else
+            curr.next= head2;
+        return dummy.next;
+    }
+    static void printList(Node node){
+        while(node!=null){
+        System.out.print(node.data);
+        
+        if (node.next!= null)
+            System.out.print("->");
+            
+            node= node.next;
+        }
+        System.out.println();
+        
+    }
+    public static void main(String [] args){
+        
+        Node head1 = new Node(3);
+        head1.next = new Node(1);
+        head1.next.next= new Node(19);
+        head1.next.next.next=new Node(11);
+        
+        Node head2 = new Node (-2);
+        head2.next = new Node(4);
+        
+        head1= deleteKey(head1,11);
+        Node Res = Merge(head1,head2);
+        printList(Res);
+    }
+}
