@@ -1,0 +1,35 @@
+# Using Stack find Parenthesis Pattern Generation
+
+import java.util.Stack;
+
+class Main{
+    public static boolean isBalanced(String str){
+        Stack <Character> stack = new Stack <> ();
+        for (char ch: str.toCharArray()){
+            if(ch == '('){
+                stack.push(')');
+            }
+            else if (ch == '{'){
+                stack.push('}');
+            }
+            else if (ch =='['){
+                stack.push(']');
+            }
+            else if (ch==')' || ch == ']' || ch == '}')
+            {
+                if (stack.isEmpty() || stack.pop() != ch){
+                    return false;
+                }
+            }
+        }
+        return stack.isEmpty();
+    }
+public static void main(String [] args){
+    System.out.println(isBalanced("{[()]}")); // true
+    System.out.println(isBalanced("{{])"));   // false
+    System.out.println(isBalanced("{([])}")); // true
+    System.out.println(isBalanced("{[(])}")); // false
+    System.out.println(isBalanced("{}{}{}{}{}"));
+    }
+}
+    
